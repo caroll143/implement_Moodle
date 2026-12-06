@@ -1,3 +1,4 @@
+
 name: Terraform Plan
 
 on:
@@ -70,14 +71,17 @@ jobs:
             const fs = require('fs');
             const path = 'terraform/plan-output.txt';
 
-            const output = fs.existsSync(path)
-              ? fs.readFileSync(path, 'utf8')
+            let output = fs.existsSync(path)
+              ? fs.readFileSync(path, 'utf8').trim()
               : '';
 
-            const summary = output.trim();
-              line.startsWith('Plan:') ||
-              line.startsWith('No changes.')
-            ).join('\n');
+            for (const key of ['TF_VAR_db_password', 'TF_VAR_moodle_password']) {
+              const secret = process.env[key];
+              if (secret) {
+                output = output.split(secret).join('[REDACTED]');
+                output = output.split(Buffer.from(secret).toString('base64')).join('[REDACTED]');
+              }
+            }
 
             const body = [
               '## Terraform Plan',
@@ -85,7 +89,7 @@ jobs:
               'Resultado: ' + (process.env.PLAN_OUTCOME || 'nao executado'),
               '',
               '```text',
-              summary.slice(0, 60000) || 'Consulte os logs do GitHub Actions.',
+              output.slice(0, 60000) || 'Consulte os logs do GitHub Actions.',
               '```'
             ].join('\n');
 
