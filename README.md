@@ -224,14 +224,23 @@ O projeto utiliza isolamento de rede, Security Groups, criptografia de armazenam
 
 ## Status da validação
 
-- Docker local: validado com sucesso, com os containers Moodle e PostgreSQL em execução.
-- Moodle: instalado, configurado e acessível em http://localhost:8080.
-- Terraform Format: executado com sucesso.
-- Terraform Validate: executado com sucesso.
-- Terraform Plan: 17 recursos a criar, 0 a alterar e 0 a destruir.
-- Pytest: 64 testes aprovados, sem falhas.
-- Kiro: especificação, execução de tarefa e revisão da infraestrutura concluídas.
-- CI/CD: workflow implementado, aguardando validação no GitHub Actions.
+Moodle e PostgreSQL instalados e funcionando localmente com Docker.
+
+Terraform Format e Terraform Validate executados com sucesso.
+
+Terraform Plan validado com 17 recursos previstos para criação, nenhuma alteração e nenhuma destruição.
+
+Documentação e diagrama da arquitetura concluídos.
+
+Kiro Spec, tarefa e Workflow concluídos.
+
+Pytest: 64 testes aprovados.
+
+GitHub Actions: Terraform Plan, Terraform Validate e Docker Lint aprovados.
+
+Publicação automática do Terraform Plan no Pull Request confirmada.
+
+Todas as evidências estão disponíveis no diretório screenshots/.
 
 O provisionamento efetivo da infraestrutura na AWS não foi realizado.
 ## Identificação
