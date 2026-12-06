@@ -74,7 +74,9 @@ RUN docker-php-ext-install \
     # Cache de opcodes PHP (melhora performance de produção)
     opcache \
     # Funções criptográficas modernas (obrigatório no Moodle 4.1+)
-    sodium
+    sodium \
+    pgsql \
+    soap
 
 # TODO: Adicione aqui extensões PHP opcionais necessárias para plugins adicionais.
 # Exemplos de extensões comuns em ambientes Moodle avançados:
