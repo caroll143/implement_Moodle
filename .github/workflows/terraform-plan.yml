@@ -60,7 +60,7 @@ jobs:
           set -o pipefail
           terraform plan -input=false -no-color | tee plan-output.txt
 
-      - name: Publicar resumo no Pull Request
+      - name: Publicar Terraform Plan no Pull Request
         if: always() && github.event_name == 'pull_request'
         uses: actions/github-script@v7
         env:
@@ -74,7 +74,7 @@ jobs:
               ? fs.readFileSync(path, 'utf8')
               : '';
 
-            const summary = output.split('\n').filter(line =>
+            const summary = output.trim();
               line.startsWith('Plan:') ||
               line.startsWith('No changes.')
             ).join('\n');
@@ -85,7 +85,7 @@ jobs:
               'Resultado: ' + (process.env.PLAN_OUTCOME || 'nao executado'),
               '',
               '```text',
-              summary || 'Consulte os logs do GitHub Actions.',
+              summary.slice(0, 60000) || 'Consulte os logs do GitHub Actions.',
               '```'
             ].join('\n');
 
